@@ -23,34 +23,28 @@
 
   <main class="wrap">
     <section class="hero" aria-labelledby="title">
-      <div>
-        <h1 id="title">Я — студент <span>ВШЭ</span></h1>
-        <p>На парах я разбираю новые темы, в библиотеке готовлюсь к семинарам, а с одногруппниками делаю проекты.</p>
-        
-      </div>
+      <h1 id="title">Я — студент <span>ВШЭ</span></h1>
       <figure>
         <picture>
-          <source srcset="library-small.jpg" media="(max-width: 600px)">
-          <img src="library.jpg" alt="Ноутбук и открытый блокнот на столе в библиотеке" width="900" height="600">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/9/96/%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9_%D0%9D%D0%98%D0%A3_%D0%92%D0%A8%D0%AD_%D0%BD%D0%B0_%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%BC_%D0%B1%D1%83%D0%BB%D1%8C%D0%B2%D0%B0%D1%80%D0%B5.jpg" alt="Комплекс зданий НИУ ВШЭ на Покровском бульваре" width="1000" height="667">
         </picture>
-        <figcaption>Подготовка к семинару. Иллюстрация.</figcaption>
+        <figcaption>Фото: <a href="https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B9_%D0%9D%D0%98%D0%A3_%D0%92%D0%A8%D0%AD_%D0%BD%D0%B0_%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%BC_%D0%B1%D1%83%D0%BB%D1%8C%D0%B2%D0%B0%D1%80%D0%B5.jpg">ANTON B</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
       </figure>
     </section>
     <hr>
 
     <!-- Пример студенческого расписания -->
     <article id="day" class="section">
-      <h2>Мой учебный день</h2>
-      <p>Между парами я выделяю <mark>время на подготовку</mark> в библиотеке.</p>
+      <h2>Расписание пар</h2>
       <div class="table-wrap">
         <table>
-          <caption>Пример расписания на день</caption>
+          <caption>Время и предметы</caption>
           <colgroup><col class="time-col"><col></colgroup>
           <thead><tr><th scope="col">Время</th><th scope="col">Занятие</th></tr></thead>
           <tbody>
-            <tr><td><time datetime="09:30">09:30</time></td><td>Лекция и конспект</td></tr>
-            <tr><td><time datetime="12:10">12:10</time></td><td>Семинар и разбор задач</td></tr>
-            <tr><td><time datetime="15:00">15:00</time></td><td>Встреча по командному проекту</td></tr>
+            <tr><td><time datetime="09:30">09:30</time></td><td>Математический анализ</td></tr>
+            <tr><td><time datetime="11:10">11:10</time></td><td>Линейная алгебра</td></tr>
+            <tr><td><time datetime="12:30">12:30</time></td><td>Алгоритмизация и программирование</td></tr>
           </tbody>
           <tfoot><tr><td colspan="2">Всего в плане <data value="3">три занятия</data>.</td></tr></tfoot>
         </table>
@@ -80,73 +74,20 @@
         <dl>
           <dt>Лекция</dt><dd>Знакомимся с темой и разбираем примеры.</dd>
           <dt>Семинар</dt><dd>Обсуждаем материал и решаем задачи.</dd>
-          <dt>Проект</dt><dd>Распределяем роли, собираем материалы и представляем результат.</dd>
+          <dt>Практическое занятие</dt><dd>Применяем знания на практике и выполняем <mark>лабораторные работы</mark>.</dd>
         </dl>
       </details>
     </article>
 
-    <section id="campus" class="section">
-      <h2>Аудитория и библиотека</h2>
-      
-      <figure class="route">
-        <img src="route.svg" width="264" height="84" alt="Схема учебного дня: аудитория и библиотека" usemap="#study-route">
-        <map name="study-route">
-          <area shape="rect" coords="0,0,127,84" href="#day" alt="Аудитория: расписание">
-          <area shape="rect" coords="137,0,264,84" href="#library" alt="Библиотека: подготовка к парам">
-        </map>
-        <figcaption><a href="#day">Аудитория</a> · <a href="#library">Библиотека</a></figcaption>
-      </figure>
-      <section id="library">
-      <details>
-        <summary>Как я веду конспект</summary>
-        <h3>В библиотеке</h3>
-        <p>Между занятиями я ищу материалы и дополняю конспект.</p>
-        <section>
-          <h4>Заметки к семинару</h4>
-          <p>Для каждого занятия я открываю отдельную страницу в блокноте.</p>
-          <section>
-            <h5>Что записываю</h5>
-            <p>Главную мысль, пример и вопрос к преподавателю.</p>
-            <section>
-              <h6>Пример вопроса</h6>
-              <p>Как применить этот метод в следующей задаче?</p>
-            </section>
-          </section>
-        </section>
-      </details>
-      </section>
-      <details>
-        <summary>Аудио, видео и схема</summary>
-        <div class="columns">
-          <figure>
-            <video controls preload="metadata" poster="library.jpg" width="480" height="320">
-              <source src="study.mp4" type="video/mp4">
-              <track src="study.vtt" kind="captions" srclang="ru" label="Русский" default>
-              <a href="study.mp4">Открыть видео</a>
-            </video>
-            <figcaption>Подготовка к семинару в библиотеке.</figcaption>
-          </figure>
-          <div>
-            <p>Музыкальная зарисовка для библиотечной паузы.</p>
-            <audio controls preload="metadata">
-              <source src="study.mp3" type="audio/mpeg">
-              <a href="study.mp3">Открыть аудио</a>
-            </audio>
-            
-            <object data="route.svg" type="image/svg+xml" width="264" height="84" aria-label="Схема учебного маршрута">
-              <param name="title" value="Учебный маршрут">
-              <a href="route.svg">Открыть схему маршрута</a>
-            </object>
-            <embed src="book.svg" type="image/svg+xml" width="40" height="40" title="Значок библиотеки">
-          </div>
-        </div>
-      <figure class="timeline">
-        <canvas id="timeline" width="264" height="44">Лекция, семинар, проект.</canvas>
-        <noscript><p>Лекция → семинар → проект.</p></noscript>
-        <figcaption>Три части моего учебного дня.</figcaption>
-      </figure>
-      </details>
-    </section>
+    <div class="section" style="display: grid; gap: 1rem">
+      <iframe src="https://rutube.ru/play/embed/4bc8c1bbe8ff3cb4696fd79c0da542c3/"
+              title="Выпускные в НИУ ВШЭ — репортаж 14 канала"
+              style="width: 100%; aspect-ratio: 16 / 9; border: 0"
+              allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      <audio controls preload="metadata" aria-label="Аудиозапись">
+        <source src="study.mp3" type="audio/mpeg">
+      </audio>
+    </div>
   </main>
 
   <footer class="bar">
