@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Обратная связь — Я — студент ВШЭ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap top">
+      <a class="brand" href="index.html">Студенческий дневник</a>
+      <nav aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="feedback.html" aria-current="page">Обратная связь</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap feedback">
+    <section aria-labelledby="title">
+      <h1 id="title">Обратная связь</h1>
+      <p>Поделись впечатлением о сайте или предложи тему для новой заметки.</p>
+      <p id="form-note">Учебная форма. Записи сохраняются в этом браузере.</p>
+      <noscript><p>Включи JavaScript, чтобы сохранить запись.</p></noscript>
+      <form id="feedback" method="post" aria-describedby="form-note">
+        <fieldset>
+          <legend>О тебе</legend>
+          <div class="columns">
+            <label>Имя <input name="name" autocomplete="given-name" maxlength="80" required></label>
+            <label>Электронная почта <input type="email" name="email" autocomplete="email" maxlength="254"></label>
+          </div>
+          <label>Город
+            <input name="city" list="cities" maxlength="80">
+            <datalist id="cities">
+              <option value="Москва"></option><option value="Санкт-Петербург"></option>
+              <option value="Нижний Новгород"></option><option value="Пермь"></option>
+            </datalist>
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>Сообщение</legend>
+          <label>Тема
+            <select name="topic" required>
+              <option value="">Выбери тему</option>
+              <optgroup label="Студенческая жизнь">
+                <option>Учёба</option><option>Проекты</option>
+              </optgroup>
+              <optgroup label="Сайт">
+                <option>Предложение</option><option>Другое</option>
+              </optgroup>
+            </select>
+          </label>
+          <label>Комментарий
+            <textarea id="message" name="message" rows="5" minlength="5" maxlength="500" required></textarea>
+          </label>
+          <small>Символов <output id="count" for="message">0</output> из 500</small>
+        </fieldset>
+        <div class="actions">
+          <button class="button" type="submit">Сохранить отзыв</button>
+          <button class="secondary" type="reset">Очистить форму</button>
+        </div>
+        <p id="form-status" role="status"></p>
+      </form>
+      <dialog id="saved-dialog" aria-labelledby="saved-title">
+        <form method="dialog">
+          <h2 id="saved-title">Отзыв сохранён</h2>
+          <p>Запись доступна в этом браузере.</p>
+          <button class="button">Закрыть</button>
+        </form>
+      </dialog>
+    </section>
+  </main>
+
+  <footer class="bar">
+    <div class="wrap bottom">
+      <p>Учебный проект<br>«Я — студент ВШЭ»</p>
+      <a href="index.html">На главную</a>
+    </div>
+  </footer>
+</body>
+</html>

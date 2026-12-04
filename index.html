@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Учебный сайт о студенческой жизни в ВШЭ">
+  <base target="_self">
+  <title>Я — студент ВШЭ</title>
+  <link rel="stylesheet" href="style.css">
+  <style>mark { background: #e0ecff; color: inherit; }</style>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap top">
+      <a class="brand" href="index.html">Студенческий дневник</a>
+      <nav aria-label="Основная навигация">
+        <a href="index.html" aria-current="page">Главная</a>
+        <a href="feedback.html">Обратная связь</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">Я — студент <span>ВШЭ</span></h1>
+        <p>На парах я разбираю новые темы, в библиотеке готовлюсь к семинарам, а с одногруппниками делаю проекты.</p>
+        <a class="button" href="#day">Мой учебный день</a>
+      </div>
+      <figure>
+        <picture>
+          <source srcset="library-small.jpg" media="(max-width: 600px)">
+          <img src="library.jpg" alt="Ноутбук и открытый блокнот на столе в библиотеке" width="900" height="600">
+        </picture>
+        <figcaption>Подготовка к семинару. Иллюстрация.</figcaption>
+      </figure>
+    </section>
+    <hr>
+
+    <!-- Пример студенческого расписания -->
+    <article id="day" class="section">
+      <h2>Мой учебный день</h2>
+      <p>Утром я стараюсь выделить <mark>время на подготовку</mark>. После занятий легче вернуться к конспекту, пока обсуждение ещё свежо в памяти.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Пример расписания на день</caption>
+          <colgroup><col class="time-col"><col></colgroup>
+          <thead><tr><th scope="col">Время</th><th scope="col">Занятие</th></tr></thead>
+          <tbody>
+            <tr><td><time datetime="09:30">09:30</time></td><td>Лекция и конспект</td></tr>
+            <tr><td><time datetime="12:10">12:10</time></td><td>Семинар и разбор задач</td></tr>
+            <tr><td><time datetime="15:00">15:00</time></td><td>Встреча по командному проекту</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="2">Всего в плане <data value="3">три занятия</data>.</td></tr></tfoot>
+        </table>
+      </div>
+
+      <div class="columns">
+        <section>
+          <h3>Как я готовлюсь к семинару</h3>
+          <ol>
+            <li>Перечитываю конспект и материал к занятию.</li>
+            <li>Выписываю вопросы для обсуждения.</li>
+            <li>Решаю одну задачу самостоятельно.</li>
+          </ol>
+        </section>
+        <aside>
+          <h3>Что помогает в учёбе</h3>
+          <ul>
+            <li><strong>Календарь</strong> для дедлайнов.</li>
+            <li><em>Короткие записи</em> после каждой пары.</li>
+            <li>Обсуждения с одногруппниками.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <details>
+        <summary>Что мы делаем на занятиях</summary>
+        <dl>
+          <dt>Лекция</dt><dd>Знакомимся с темой и разбираем примеры.</dd>
+          <dt>Семинар</dt><dd>Обсуждаем материал и решаем задачи.</dd>
+          <dt>Проект</dt><dd>Распределяем роли, собираем материалы и представляем результат.</dd>
+        </dl>
+      </details>
+    </article>
+
+    <section id="campus" class="section">
+      <h2>Между парами</h2>
+      <p>Мой привычный маршрут проходит от аудитории к библиотеке. Выбери зону на схеме.</p>
+      <figure class="route">
+        <img src="route.svg" width="264" height="84" alt="Схема учебного дня: аудитория и библиотека" usemap="#study-route">
+        <map name="study-route">
+          <area shape="rect" coords="0,0,127,84" href="#day" alt="Аудитория: расписание">
+          <area shape="rect" coords="137,0,264,84" href="#library" alt="Библиотека: подготовка к парам">
+        </map>
+        <figcaption><a href="#day">Аудитория</a> · <a href="#library">Библиотека</a></figcaption>
+      </figure>
+      <section id="library">
+        <h3>В библиотеке</h3>
+        <p>Между занятиями я ищу материалы и дополняю конспект.</p>
+        <section>
+          <h4>Заметки к семинару</h4>
+          <p>Для каждого занятия я открываю отдельную страницу в блокноте.</p>
+          <section>
+            <h5>Что записываю</h5>
+            <p>Главную мысль, пример и вопрос к преподавателю.</p>
+            <section>
+              <h6>Пример вопроса</h6>
+              <p>Как применить этот метод в следующей задаче?</p>
+            </section>
+          </section>
+        </section>
+      </section>
+      <details>
+        <summary>Небольшая медиазаметка</summary>
+        <div class="columns">
+          <figure>
+            <video controls preload="metadata" poster="library.jpg" width="480" height="320">
+              <source src="study.mp4" type="video/mp4">
+              <track src="study.vtt" kind="captions" srclang="ru" label="Русский" default>
+              <a href="study.mp4">Открыть видео</a>
+            </video>
+            <figcaption>Подготовка к семинару в библиотеке.</figcaption>
+          </figure>
+          <div>
+            <p>Музыкальная зарисовка для библиотечной паузы.</p>
+            <audio controls preload="metadata">
+              <source src="study.mp3" type="audio/mpeg">
+              <a href="study.mp3">Открыть аудио</a>
+            </audio>
+            <p>«Между парами я иду в библиотеку. Там я перечитываю конспект и записываю вопросы к семинару».</p>
+            <object data="route.svg" type="image/svg+xml" width="264" height="84" aria-label="Схема учебного маршрута">
+              <param name="title" value="Учебный маршрут">
+              <a href="route.svg">Открыть схему маршрута</a>
+            </object>
+            <embed src="book.svg" type="image/svg+xml" width="40" height="40" title="Значок библиотеки">
+          </div>
+        </div>
+      </details>
+      <figure class="timeline">
+        <canvas id="timeline" width="264" height="44">Лекция, семинар, проект.</canvas>
+        <noscript><p>Лекция → семинар → проект.</p></noscript>
+        <figcaption>Три части моего учебного дня.</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="bar">
+    <div class="wrap bottom">
+      <p>Учебный проект<br>«Я — студент ВШЭ»</p>
+      <a href="feedback.html">Обратная связь</a>
+    </div>
+  </footer>
+</body>
+</html>
