@@ -202,3 +202,51 @@ html[lang|="ru"] { quotes: "«" "»" "„" "“"; }
 #day .columns li:first-child { margin-top: 0; }
 #form-status:empty { display: block; visibility: hidden; margin: 0; }
 #feedback :is(input, select, textarea)[required] { border-left-width: 2px; }
+
+#campus-map, #chat { scroll-margin-top: 6rem; }
+#hse-map {
+  height: clamp(16rem, 52vw, 24rem);
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: var(--soft);
+  z-index: 0;
+}
+#hse-map img { max-width: none; border-radius: 0; }
+.chat-panel {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: var(--soft);
+}
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .6rem;
+  max-height: 22rem;
+  min-height: 9rem;
+  overflow-y: auto;
+  margin: 0 0 1rem;
+  padding: .35rem;
+  list-style: none;
+}
+.chat-message {
+  max-width: 90%;
+  padding: .5rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: white;
+  overflow-wrap: anywhere;
+}
+.chat-message p { margin: .15rem 0 0; white-space: pre-wrap; }
+.chat-message audio { display: block; margin-top: .2rem; }
+.chat-message-user { align-self: flex-end; background: #ffe8d2; }
+.chat-actions button:disabled { cursor: default; opacity: .65; }
+#voice-status { margin: .5rem 0 0; }
+#voice-status:empty { display: none; }
+
+@media (max-width: 42rem) {
+  #campus-map, #chat { scroll-margin-top: 1rem; }
+  .chat-panel { padding: .7rem; }
+  .chat-message { max-width: 100%; }
+}

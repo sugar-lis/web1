@@ -6,13 +6,16 @@
   <meta name="description" content="Учебный сайт о студенческой жизни в ВШЭ">
   <base target="_self">
   <title>Я — студент ВШЭ</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
   <style>
     #day mark { background: #ffe2c2; color: inherit; }
     #day time { font-variant-numeric: tabular-nums; }
     #day h2 > svg { vertical-align: -.1em; color: var(--accent); }
   </style>
-  <script src="site.js" defer></script>
+  <script src="site.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#content">К основному содержимому</a>
@@ -22,6 +25,8 @@
       <nav aria-label="Основная навигация">
         <a href="index.html" aria-current="page">Главная</a>
         <a href="feedback.html">Обратная связь</a>
+        <a href="#campus-map">Карта</a>
+        <a href="#chat">Чат</a>
       </nav>
     </div>
   </header>
@@ -111,6 +116,32 @@
         <source src="study.mp3" type="audio/mpeg">
       </audio>
     </div>
+    <section id="campus-map" class="section" aria-labelledby="campus-title">
+      <h2 id="campus-title">Как найти корпус ВШЭ</h2>
+      <p><a href="https://www.hse.ru/buildinghse/pokrovka">Москва, Покровский бульвар, 11</a></p>
+      <div id="hse-map" role="region" aria-label="Интерактивная карта корпуса ВШЭ"></div>
+      <p id="map-status" role="status" hidden></p>
+      <noscript><p>Чтобы открыть интерактивную карту, включи JavaScript.</p></noscript>
+    </section>
+    <section id="chat" class="section" aria-labelledby="chat-title">
+      <h2 id="chat-title">Чат с автором</h2>
+      <p id="chat-note">Учебный чат с автоматическими ответами. Сообщения остаются в этой вкладке.</p>
+      <div class="chat-panel">
+        <ol id="chat-log" class="chat-log" role="log" aria-label="Сообщения чата" tabindex="0">
+          <li class="chat-message"><strong>Автор</strong><p>Привет! Спроси про расписание, лабораторные или корпус на Покровке.</p></li>
+        </ol>
+        <form id="chat-form" aria-describedby="chat-note">
+          <label for="chat-input">Сообщение</label>
+          <textarea id="chat-input" rows="2" maxlength="500" placeholder="Например, во сколько первая пара?"></textarea>
+          <div class="actions chat-actions">
+            <button class="button" type="submit">Отправить</button>
+            <button class="secondary" id="voice-button" type="button">Записать голосовое</button>
+          </div>
+          <p id="voice-status" role="status"></p>
+        </form>
+        <noscript><p>Чтобы пользоваться чатом, включи JavaScript.</p></noscript>
+      </div>
+    </section>
   </main>
 
   <footer class="bar">
@@ -120,28 +151,5 @@
       <span><embed src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23a84400%22%20stroke-width%3D%222%22%20d%3D%22M3%205h18v11H9l-4%204v-4H3z%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml" width="16" height="16" aria-hidden="true"> <a href="feedback.html">Обратная связь</a></span>
     </div>
   </footer>
-  <script>
-    const scale = document.querySelector("#pair-times");
-    const context = scale.getContext("2d");
-    const starts = ["09:30", "11:10", "13:00", "14:40", "16:20", "18:10", "19:40"];
-    if (context) {
-      const minutes = (time) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
-      const first = minutes(starts[0]);
-      const duration = minutes(starts.at(-1)) - first;
-      context.strokeStyle = "#a84400";
-      context.fillStyle = "#a84400";
-      context.lineWidth = 2;
-      context.font = "24px system-ui";
-      context.textAlign = "center";
-      context.fillRect(42, 16, 576, 2);
-      starts.forEach((time) => {
-        const x = 42 + (minutes(time) - first) / duration * 576;
-        context.beginPath();
-        context.arc(x, 17, 5, 0, Math.PI * 2);
-        context.fill();
-        context.fillText(time, x, 54);
-      });
-    }
-  </script>
 </body>
 </html>

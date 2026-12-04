@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Обратная связь — Я — студент ВШЭ</title>
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="site.js?v=4" defer></script>
   <style>
     .rating-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
     .rating-controls input { width: 5rem; margin: 0; }
@@ -108,15 +108,5 @@
       <a href="index.html">На главную</a>
     </div>
   </footer>
-  <script>
-    const rating = document.querySelector("#rating");
-    const ratingProgress = document.querySelector("#rating-progress");
-    function showRating(value) {
-      ratingProgress.value = rating.validity.valid ? Number(value) : 0;
-    }
-    rating.addEventListener("input", () => showRating(rating.value));
-    rating.form.addEventListener("reset", () => queueMicrotask(() => showRating(rating.value)));
-    showRating(rating.value);
-  </script>
 </body>
 </html>
