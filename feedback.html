@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css?v=2">
   <script src="site.js" defer></script>
   <style>
+    #rating, #rating-progress { accent-color: #a84400; }
     .choice { display: flex; align-items: center; gap: .55rem; }
     .choice input { width: auto; margin: 0; }
   </style>
@@ -35,6 +36,9 @@
             <label>Имя <input name="name" autocomplete="given-name" maxlength="80" required></label>
             <label>Электронная почта <input type="email" name="email" autocomplete="email" maxlength="254"></label>
           </div>
+          <label>Дата рождения
+            <input type="date" name="birth-date" autocomplete="bday">
+          </label>
           <label>Город
             <input name="city" list="cities" maxlength="80">
             <datalist id="cities">
@@ -66,9 +70,10 @@
         </fieldset>
         <fieldset>
           <legend>Оценка сайта</legend>
-          <label class="choice"><input type="radio" name="rating" value="helpful"> Полезно</label>
-          <label class="choice"><input type="radio" name="rating" value="somewhat-helpful"> Частично полезно</label>
-          <label class="choice"><input type="radio" name="rating" value="needs-work"> Нужно доработать</label>
+          <label for="rating">Оценка от 1 до 10</label>
+          <input id="rating" type="range" name="rating" min="1" max="10" value="5">
+          <progress id="rating-progress" max="10" value="5" aria-label="Оценка сайта"></progress>
+          <output id="rating-value" for="rating">5 из 10</output>
         </fieldset>
         <fieldset>
           <legend>Что стоит улучшить</legend>
@@ -98,5 +103,17 @@
       <a href="index.html">На главную</a>
     </div>
   </footer>
+  <script>
+    const rating = document.querySelector("#rating");
+    const ratingProgress = document.querySelector("#rating-progress");
+    const ratingValue = document.querySelector("#rating-value");
+    function showRating(value) {
+      ratingProgress.value = Number(value);
+      ratingValue.value = value + " из 10";
+    }
+    rating.addEventListener("input", () => showRating(rating.value));
+    rating.form.addEventListener("reset", () => showRating(rating.defaultValue));
+    showRating(rating.value);
+  </script>
 </body>
 </html>
