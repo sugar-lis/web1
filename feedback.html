@@ -6,6 +6,10 @@
   <title>Обратная связь — Я — студент ВШЭ</title>
   <link rel="stylesheet" href="style.css?v=2">
   <script src="site.js" defer></script>
+  <style>
+    .choice { display: flex; align-items: center; gap: .55rem; }
+    .choice input { width: auto; margin: 0; }
+  </style>
 </head>
 <body>
   <header class="bar">
@@ -52,10 +56,25 @@
               </optgroup>
             </select>
           </label>
+          <label>Ссылка на страницу или материал
+            <input type="url" name="reference" placeholder="https://example.com" maxlength="500">
+          </label>
           <label>Комментарий
             <textarea id="message" name="message" rows="5" minlength="5" maxlength="500" required></textarea>
           </label>
           <small>Символов <output id="count" for="message">0</output> из 500</small>
+        </fieldset>
+        <fieldset>
+          <legend>Оценка сайта</legend>
+          <label class="choice"><input type="radio" name="rating" value="helpful"> Полезно</label>
+          <label class="choice"><input type="radio" name="rating" value="somewhat-helpful"> Частично полезно</label>
+          <label class="choice"><input type="radio" name="rating" value="needs-work"> Нужно доработать</label>
+        </fieldset>
+        <fieldset>
+          <legend>Что стоит улучшить</legend>
+          <label class="choice"><input type="checkbox" name="improve-content" value="yes"> Содержание</label>
+          <label class="choice"><input type="checkbox" name="improve-design" value="yes"> Оформление</label>
+          <label class="choice"><input type="checkbox" name="improve-navigation" value="yes"> Навигация</label>
         </fieldset>
         <div class="actions">
           <button class="button" type="submit">Сохранить отзыв</button>
