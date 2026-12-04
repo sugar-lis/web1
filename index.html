@@ -6,11 +6,16 @@
   <meta name="description" content="Учебный сайт о студенческой жизни в ВШЭ">
   <base target="_self">
   <title>Я — студент ВШЭ</title>
-  <link rel="stylesheet" href="style.css?v=2">
-  <style>mark { background: #ffe2c2; color: inherit; }</style>
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    #day mark { background: #ffe2c2; color: inherit; }
+    #day time { font-variant-numeric: tabular-nums; }
+    #day h2 > svg { vertical-align: -.1em; color: var(--accent); }
+  </style>
   <script src="site.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">К основному содержимому</a>
   <header class="bar">
     <div class="wrap top">
       <a class="brand" href="index.html">Студенческий дневник</a>
@@ -21,7 +26,7 @@
     </div>
   </header>
 
-  <main class="wrap">
+  <main id="content" tabindex="-1" class="wrap">
     <section class="hero" aria-labelledby="title">
       <h1 id="title">Я — студент <span>ВШЭ</span></h1>
       <figure>
@@ -96,7 +101,7 @@
       </details>
     </article>
 
-    <div class="section" style="display: grid; gap: 1rem">
+    <div class="section media" style="--media-gap: 1rem">
       <video controls preload="metadata" poster="hse-building.jpg" aria-label="Об университете — видео НИУ ВШЭ" width="860">
         <source src="https://hrd.hse.ru/mirror/pubs/share/803968916.mp4" type="video/mp4">
         <track src="hse-video-title.vtt" kind="captions" srclang="ru" label="Русский — вступительный титр" default>
