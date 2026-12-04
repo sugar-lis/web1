@@ -38,7 +38,7 @@ if (timeline) {
   const stages = ["Лекция", "Семинар", "Проект"];
   timeline.font = "13px system-ui";
   timeline.textAlign = "center";
-  timeline.fillStyle = "#1747a6";
+  timeline.fillStyle = "#a84400";
   timeline.fillRect(44, 9, 176, 2);
   stages.forEach((stage, index) => {
     const x = 44 + index * 88;
