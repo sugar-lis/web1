@@ -7,7 +7,9 @@
   <link rel="stylesheet" href="style.css?v=2">
   <script src="site.js" defer></script>
   <style>
-    #rating, #rating-progress { accent-color: #a84400; }
+    .rating-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+    .rating-controls input { width: 5rem; margin: 0; }
+    .rating-controls progress { flex: 1 1 8rem; height: 1.1rem; accent-color: #a84400; }
     .choice { display: flex; align-items: center; gap: .55rem; }
     .choice input { width: auto; margin: 0; }
   </style>
@@ -60,7 +62,7 @@
               </optgroup>
             </select>
           </label>
-          <label>Ссылка на страницу или материал
+          <label>Ссылка на ваш сайт
             <input type="url" name="reference" placeholder="https://example.com" maxlength="500">
           </label>
           <label>Комментарий
@@ -71,9 +73,10 @@
         <fieldset>
           <legend>Оценка сайта</legend>
           <label for="rating">Оценка от 1 до 10</label>
-          <input id="rating" type="range" name="rating" min="1" max="10" value="5">
-          <progress id="rating-progress" max="10" value="5" aria-label="Оценка сайта"></progress>
-          <output id="rating-value" for="rating">5 из 10</output>
+          <div class="rating-controls">
+            <input id="rating" type="number" name="rating" min="1" max="10" step="1" value="5">
+            <progress id="rating-progress" max="10" value="5" aria-label="Выбранная оценка"></progress>
+          </div>
         </fieldset>
         <fieldset>
           <legend>Что стоит улучшить</legend>
@@ -106,13 +109,11 @@
   <script>
     const rating = document.querySelector("#rating");
     const ratingProgress = document.querySelector("#rating-progress");
-    const ratingValue = document.querySelector("#rating-value");
     function showRating(value) {
-      ratingProgress.value = Number(value);
-      ratingValue.value = value + " из 10";
+      ratingProgress.value = rating.validity.valid ? Number(value) : 0;
     }
     rating.addEventListener("input", () => showRating(rating.value));
-    rating.form.addEventListener("reset", () => showRating(rating.defaultValue));
+    rating.form.addEventListener("reset", () => queueMicrotask(() => showRating(rating.value)));
     showRating(rating.value);
   </script>
 </body>
